@@ -1,0 +1,46 @@
+<div class="users-container">
+  <h2>👥 Пользователи</h2>
+
+  <!-- Форма добавления -->
+  <div class="add-user-form">
+    <div class="form-row">
+      <input 
+        [(ngModel)]="newUser.name" 
+        type="text" 
+        placeholder="Имя пользователя" 
+        class="input-name"
+      />
+      <input 
+        [(ngModel)]="newUser.email" 
+        type="email" 
+        placeholder="Email" 
+        class="input-email"
+      />
+      <button class="btn-add" (click)="createUser()">
+        ➕ Добавить
+      </button>
+    </div>
+  </div>
+
+  <!-- Список пользователей (карточки) -->
+  <div class="users-grid" *ngIf="users.length > 0; else emptyState">
+    <div *ngFor="let user of users" class="user-card">
+      <div class="user-avatar">
+        {{ user.name.charAt(0).toUpperCase() }}
+      </div>
+      <div class="user-info">
+        <div class="user-name">{{ user.name }}</div>
+        <div class="user-email">{{ user.email }}</div>
+      </div>
+      <button class="btn-delete" (click)="deleteUser(user.id)" title="Удалить пользователя">
+        🗑️
+      </button>
+    </div>
+  </div>
+
+  <ng-template #emptyState>
+    <div class="empty-state">
+      📭 Нет пользователей. Добавьте первого!
+    </div>
+  </ng-template>
+</div>

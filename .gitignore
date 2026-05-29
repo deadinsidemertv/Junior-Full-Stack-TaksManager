@@ -1,0 +1,90 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.pidb
+*.log
+*.vs/
+*.vssscc
+*.vstemplate
+_ReSharper.Caches/
+*.dbmdl
+*.dbproj.schemaview
+*.jfm
+*.pfx
+*.publishsettings
+*.runtimeconfig.json
+*.local.db
+*.local.xml
+*.local.json
+*.bak
+*.tmp
+
+# NuGet
+packages/
+*.nupkg
+*.snupkg
+
+# Node / Angular
+node_modules/
+npm-debug.log
+yarn-error.log
+dist/
+.tmp/
+.angular/
+.angular/cache
+.angular-cli.json
+*.ngfactory.ts
+*.ngstyle.ts
+*.ngsummary.js
+.ng_build.log
+.ng_router.log
+coverage/
+e2e/reports/
+tests/e2e/reports/
+tests/reports/
+*/.angular/
+*/.ng_pkg_build
+*.vsix
+
+# IDE
+.vscode/
+.idea/
+*.sln.ide
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment / secrets
+*.env
+*.env.*
+!.env.example
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+
+# Build outputs
+**/wwwroot/lib/
+**/wwwroot/dist/
+**/wwwroot/css/
+**/wwwroot/js/
+**/output/
+**/publish/
+
+# Logs
+logs/
+*.log
+*.txt
+*.csv
+*.tmp
+*.temp
+
+# User-specific files
+*.rsuser
+*.userosscache
+*.sln.docstates

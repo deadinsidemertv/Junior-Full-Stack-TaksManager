@@ -1,0 +1,241 @@
+/* Общий контейнер – центрирование */
+.create-task-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #eef2f5 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+/* Карточка формы */
+.form-card {
+  max-width: 700px;
+  width: 100%;
+  background: white;
+  border-radius: 32px;
+  box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+
+.form-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Шапка */
+.form-header {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  padding: 1.8rem 2rem;
+  color: white;
+}
+
+.form-header h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.form-header p {
+  margin: 0.5rem 0 0;
+  opacity: 0.9;
+  font-size: 0.9rem;
+}
+
+/* Тело формы */
+.form-body {
+  padding: 2rem;
+}
+
+.form-group {
+  margin-bottom: 1.6rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #0f172a;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* Общий стиль для контейнеров с иконками */
+.input-icon, .textarea-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon .icon, .textarea-icon .icon {
+  position: absolute;
+  left: 14px;
+  font-size: 1.2rem;
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+/* Поля ввода и select */
+.input-icon input,
+.input-icon select,
+.textarea-icon textarea {
+  width: 100%;
+  padding: 0.9rem 1rem 0.9rem 2.8rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  background: #fefefe;
+  font-family: inherit;
+}
+
+.textarea-icon textarea {
+  padding: 0.9rem 1rem 0.9rem 2.8rem;
+  resize: vertical;
+}
+
+.input-icon input:focus,
+.input-icon select:focus,
+.textarea-icon textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* select имеет стрелку, не ломаем */
+.input-icon select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  cursor: pointer;
+}
+
+/* Кнопки */
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  padding: 1.2rem 2rem 2rem;
+  background: #f8fafc;
+  border-top: 1px solid #eef2f5;
+}
+
+.btn {
+  flex: 1;
+  padding: 0.8rem 1.2rem;
+  border: none;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: #3b82f6;
+  color: white;
+  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
+}
+
+.btn-primary:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(59, 130, 246, 0.4);
+}
+
+.btn-secondary {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.btn-secondary:hover {
+  background: #cbd5e1;
+  transform: translateY(-2px);
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 640px) {
+  .create-task-container {
+    padding: 1rem;
+  }
+  .form-body {
+    padding: 1.5rem;
+  }
+  .form-actions {
+    flex-direction: column;
+  }
+  .btn {
+    width: 100%;
+  }
+}
+.task-form-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #eef2f5 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+.form-card {
+  max-width: 700px;
+  width: 100%;
+  background: white;
+  border-radius: 32px;
+  box-shadow: 0 25px 40px -12px rgba(0,0,0,0.25);
+  overflow: hidden;
+}
+.form-header {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  padding: 1.8rem 2rem;
+  color: white;
+}
+.form-header h2 { margin: 0; font-size: 1.8rem; }
+.form-header p { margin: 0.5rem 0 0; opacity: 0.9; }
+.form-body { padding: 2rem; }
+.form-group { margin-bottom: 1.6rem; }
+.form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: #0f172a; }
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+}
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  padding: 1.2rem 2rem 2rem;
+  background: #f8fafc;
+  border-top: 1px solid #eef2f5;
+}
+.btn {
+  flex: 1;
+  padding: 0.8rem 1.2rem;
+  border: none;
+  border-radius: 40px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-primary { background: #3b82f6; color: white; }
+.btn-primary:hover { background: #2563eb; transform: translateY(-2px); }
+.btn-secondary { background: #e2e8f0; color: #1e293b; }
+.btn-secondary:hover { background: #cbd5e1; transform: translateY(-2px); }
+@media (max-width: 640px) {
+  .task-form-container { padding: 1rem; }
+  .form-body { padding: 1.5rem; }
+  .form-actions { flex-direction: column; }
+}

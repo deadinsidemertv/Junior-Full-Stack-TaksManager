@@ -1,0 +1,51 @@
+<div class="tasks-container">
+  <h2>📋 Задачи</h2>
+
+  <div class="action-bar">
+    <button class="btn btn-primary" (click)="router.navigate(['/tasks/new'])">
+      + Создать задачу
+    </button>
+    <button class="btn btn-secondary" (click)="loadTasks()">
+      🔄 Задачи с пользователями
+    </button>
+    <button class="btn btn-secondary" (click)="loadUsersWithoutTasks()">
+      👤 Пользователи без задач
+    </button>
+  </div>
+
+  <!-- Режим: список задач -->
+  <div *ngIf="mode === 'tasks'" class="tasks-grid">
+    <div *ngFor="let task of tasks" class="task-card">
+      <div class="task-header">
+        <strong class="task-title">{{ task.title }}</strong>
+        <span class="task-status" [class.completed]="task.status === 'Выполнено'">
+          {{ task.status }}
+        </span>
+      </div>
+      <div class="task-details" *ngIf="task.userName">
+        👤 {{ task.userName }}
+      </div>
+      <button class="btn-delete" (click)="deleteTask(task.id)">Удалить</button>
+      <button class="btn-edit" (click)="editTask(task.id)">✏️ Редактировать</button>
+    </div>
+
+    <div *ngIf="tasks.length === 0" class="empty-state">
+      Нет задач. Создайте первую!
+    </div>
+  </div>
+
+  <!-- Режим: пользователи без задач -->
+  <div *ngIf="mode === 'users'" class="users-list">
+    <h3>Пользователи без активных задач</h3>
+    <div class="user-cards">
+      <div *ngFor="let user of usersWithoutTasks" class="user-card">
+        <div class="user-name">{{ user.name }}</div>
+        <div class="user-email">{{ user.email }}</div>
+      </div>
+    </div>
+    <div *ngIf="usersWithoutTasks.length === 0" class="empty-state">
+      У всех пользователей есть задачи!
+    </div>
+  </div>
+</div>
+
